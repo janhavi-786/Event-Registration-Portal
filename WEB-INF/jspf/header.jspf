@@ -1,0 +1,43 @@
+<header class="topbar">
+  <div class="container nav">
+    <a class="logo" href="<%= request.getContextPath() %>/index.jsp">EventHub</a>
+    <nav class="nav-links">
+      <a href="<%= request.getContextPath() %>/index.jsp">Home</a>
+      <a href="<%= request.getContextPath() %>/events.jsp">Events</a>
+      <a href="<%= request.getContextPath() %>/register.jsp">Register</a>
+      <a href="<%= request.getContextPath() %>/contact.jsp">Contact</a>
+    </nav>
+    <div class="auth-actions">
+      <%
+        Object uid = session.getAttribute("userId");
+        String uname = (String) session.getAttribute("userName");
+      %>
+      <% if (uid == null) { %>
+        <a class="btn btn-ghost" href="<%= request.getContextPath() %>/login.jsp">Login</a>
+        <a class="btn btn-primary" href="<%= request.getContextPath() %>/signup.jsp">Sign Up</a>
+      <% } else { %>
+        <span class="welcome">Hello, <strong><%= uname != null ? uname : "User" %></strong></span>
+        <a class="btn btn-ghost" href="<%= request.getContextPath() %>/my-registrations.jsp">My Events</a>
+        <a class="btn btn-ghost" href="<%= request.getContextPath() %>/profile.jsp">Profile</a>
+        <a class="btn btn-primary" href="<%= request.getContextPath() %>/logout.jsp">Logout</a>
+      <% } %>
+      <button class="hamburger" data-menu-toggle aria-label="Open Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" data-mobile-menu>
+    <a href="<%= request.getContextPath() %>/index.jsp">Home</a>
+    <a href="<%= request.getContextPath() %>/events.jsp">Events</a>
+    <a href="<%= request.getContextPath() %>/register.jsp">Register</a>
+    <a href="<%= request.getContextPath() %>/contact.jsp">Contact</a>
+    <% if (uid == null) { %>
+      <a href="<%= request.getContextPath() %>/login.jsp">Login</a>
+      <a href="<%= request.getContextPath() %>/signup.jsp">Sign Up</a>
+    <% } else { %>
+      <a href="<%= request.getContextPath() %>/my-registrations.jsp">My Events</a>
+      <a href="<%= request.getContextPath() %>/profile.jsp">Profile</a>
+      <a href="<%= request.getContextPath() %>/logout.jsp">Logout</a>
+    <% } %>
+  </div>
+</header>
